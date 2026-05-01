@@ -3,1243 +3,858 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Professor Amren | FTCE GK — Day 2</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>Professor Amren — Day 3 Lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a1410;
+    --ink: #1a1209;
     --parchment: #f5f0e8;
     --cream: #faf7f2;
-    --gold: #c9942a;
+    --gold: #c8922a;
     --gold-light: #e8b84b;
     --red: #8b2020;
-    --green: #1a5c2a;
-    --blue-dark: #1c2b4a;
-    --rule: #d4c8b0;
-    --shadow: rgba(26,20,16,0.15);
+    --green: #1e5c3a;
+    --blue-dark: #1a2e4a;
+    --rule: #c8b89a;
+    --muted: #6b5f4e;
+    --highlight: #fff3c4;
+    --correct-bg: #eaf4ee;
+    --wrong-bg: #faeaea;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background: var(--parchment);
+    background: var(--cream);
     color: var(--ink);
     font-family: 'Source Serif 4', Georgia, serif;
-    font-weight: 300;
-    line-height: 1.7;
+    font-size: 17px;
+    line-height: 1.75;
     min-height: 100vh;
   }
 
-  /* HEADER */
+  /* ── HEADER ── */
   .masthead {
     background: var(--blue-dark);
     color: var(--parchment);
-    padding: 28px 40px 20px;
-    border-bottom: 4px solid var(--gold);
+    padding: 28px 40px 22px;
     display: flex;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+    border-bottom: 4px solid var(--gold);
   }
-  .masthead-title {
+  .masthead h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.9rem;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-  }
-  .masthead-title span { color: var(--gold-light); }
-  .masthead-sub {
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.7;
-    margin-top: 4px;
-  }
-  .masthead-meta {
-    text-align: right;
-    font-size: 0.8rem;
-    opacity: 0.75;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* LAYOUT */
-  .wrapper {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 0 24px 80px;
-  }
-
-  /* BRIEFING */
-  .briefing {
-    background: var(--blue-dark);
-    color: var(--parchment);
-    padding: 20px 28px;
-    margin: 32px 0 0;
-    border-left: 5px solid var(--gold);
-    font-size: 0.92rem;
-  }
-  .briefing strong { color: var(--gold-light); font-weight: 600; }
-  .briefing .objectives { margin-top: 10px; display: flex; gap: 18px; flex-wrap: wrap; }
-  .obj-pill {
-    background: rgba(201,148,42,0.2);
-    border: 1px solid var(--gold);
-    padding: 3px 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    font-size: 1.5rem;
+    letter-spacing: .04em;
     color: var(--gold-light);
   }
+  .masthead .meta {
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #a09080;
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-  /* SECTION HEADERS */
-  .section-header {
+  /* ── PROGRESS BAR ── */
+  .progress-strip {
+    background: var(--blue-dark);
+    padding: 10px 40px 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .prog-label { font-size:.72rem; color:#a09080; font-family:'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; margin-right:8px; }
+  .pip { width:32px; height:6px; border-radius:3px; background:#2d3f5a; }
+  .pip.done { background: var(--gold); }
+  .pip.active { background: var(--gold-light); box-shadow: 0 0 6px var(--gold-light); }
+
+  /* ── LAYOUT ── */
+  .wrapper { max-width: 860px; margin: 0 auto; padding: 40px 30px 80px; }
+
+  /* ── SECTION DIVIDERS ── */
+  .subject-header {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 40px 0 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--rule);
+    margin: 52px 0 26px;
   }
-  .section-badge {
+  .subject-badge {
     background: var(--blue-dark);
     color: var(--gold-light);
-    font-family: 'Playfair Display', serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .12em;
     text-transform: uppercase;
-    padding: 5px 14px;
+    padding: 5px 12px;
+    border-radius: 3px;
     white-space: nowrap;
   }
-  .section-title {
+  .subject-badge.els { background: #3a1e1e; color: #e8a0a0; }
+  .subject-badge.math { background: #1a3a2a; color: #80d4a0; }
+  .subject-line { flex: 1; height: 1px; background: var(--rule); }
+  .subject-header h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.6rem;
     color: var(--blue-dark);
-  }
-  .section-score {
-    margin-left: auto;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--gold);
     white-space: nowrap;
   }
 
-  /* QUESTION CARDS */
-  .q-card {
-    background: var(--cream);
+  /* ── LESSON CARDS ── */
+  .lesson-card {
+    background: white;
     border: 1px solid var(--rule);
-    border-left: 4px solid var(--rule);
-    padding: 22px 24px;
-    margin-bottom: 16px;
-    transition: border-left-color 0.2s;
-    position: relative;
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 22px;
+    box-shadow: 2px 3px 0 #e0d8ca;
   }
-  .q-card.answered { border-left-color: var(--gold); }
-  .q-card.correct { border-left-color: var(--green); background: #f2faf4; }
-  .q-card.incorrect { border-left-color: var(--red); background: #fdf4f4; }
-
-  .q-number {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .q-tag {
-    background: var(--blue-dark);
-    color: var(--parchment);
-    padding: 1px 8px;
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-  }
-  .q-tag.retry { background: var(--red); }
-
-  .q-text {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.6;
+  .lesson-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--blue-dark);
     margin-bottom: 14px;
-    color: var(--ink);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
   }
-  .q-text strong { font-weight: 600; }
+  .lesson-card p { margin-bottom: 12px; }
 
-  .math-expr {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.05rem;
-    background: var(--parchment);
-    border: 1px solid var(--rule);
-    padding: 10px 18px;
-    display: inline-block;
-    margin: 8px 0 14px;
-    letter-spacing: 0.04em;
-    color: var(--blue-dark);
+  /* ── RULE BOX ── */
+  .rule-box {
+    background: var(--highlight);
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
     font-weight: 600;
   }
-
-  /* PASSAGE */
-  .passage-box {
-    background: #f0ece2;
-    border: 1px solid var(--rule);
-    border-top: 3px solid var(--blue-dark);
-    padding: 20px 24px;
-    margin-bottom: 20px;
-    font-size: 0.94rem;
-    line-height: 1.75;
-    font-style: italic;
-    color: #2a2018;
-  }
-  .passage-label {
-    font-style: normal;
+  .rule-box .label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    font-size: .72rem;
     text-transform: uppercase;
+    letter-spacing: .1em;
     color: var(--gold);
-    margin-bottom: 10px;
+    display: block;
+    margin-bottom: 4px;
   }
 
-  /* OPTIONS */
-  .options { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .option-label {
+  /* ── WRONG / RIGHT ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media(max-width:600px){ .compare { grid-template-columns:1fr; } }
+  .wrong-eg, .right-eg {
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-family: 'Source Serif 4', serif;
+  }
+  .wrong-eg { background: var(--wrong-bg); border-left: 4px solid var(--red); }
+  .right-eg { background: var(--correct-bg); border-left: 4px solid var(--green); }
+  .eg-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .wrong-eg .eg-label { color: var(--red); }
+  .right-eg .eg-label { color: var(--green); }
+
+  /* ── STEP LIST ── */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 14px 0; }
+  .steps li {
+    counter-increment: step;
+    padding: 10px 14px 10px 52px;
+    position: relative;
+    margin-bottom: 8px;
+    background: #f8f5ef;
+    border-radius: 4px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--blue-dark);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    font-weight: 600;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .93rem; }
+  .data-table th {
+    background: var(--blue-dark);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    text-align: left;
+  }
+  .data-table td { padding: 9px 14px; border-bottom: 1px solid #e8e0d0; vertical-align: top; }
+  .data-table tr:nth-child(even) td { background: #f8f5ef; }
+  .data-table code { font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--blue-dark); background: #eee; padding: 1px 5px; border-radius: 3px; }
+
+  /* ── QUIZ ── */
+  .quiz-section {
+    background: var(--blue-dark);
+    border-radius: 6px;
+    padding: 36px 36px 40px;
+    margin-top: 52px;
+    color: var(--parchment);
+  }
+  .quiz-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .quiz-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    color: #8090a8;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .q-block { margin-bottom: 32px; }
+  .q-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .q-text { font-size: 1rem; line-height: 1.6; margin-bottom: 14px; color: #ddd; }
+  .q-text em { font-style: italic; color: var(--gold-light); }
+
+  .options { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .options li label {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     cursor: pointer;
-    padding: 10px 14px;
-    border: 1px solid var(--rule);
-    background: var(--parchment);
-    transition: all 0.15s;
-    font-size: 0.95rem;
+    padding: 11px 16px;
+    border-radius: 4px;
+    border: 1px solid #2d3f5a;
+    background: #1f3045;
+    transition: background .15s, border-color .15s;
+    color: #ccc;
+    font-size: .95rem;
+    line-height: 1.5;
   }
-  .option-label:hover { border-color: var(--gold); background: #fdf8ee; }
-  .option-label input[type=radio] { display: none; }
-  .option-label.selected { border-color: var(--gold); background: #fdf8ee; }
-  .option-label.selected .opt-letter { background: var(--gold); color: white; }
-  .option-label.show-correct { border-color: var(--green) !important; background: #f2faf4 !important; }
-  .option-label.show-wrong { border-color: var(--red) !important; background: #fdf4f4 !important; }
+  .options li label:hover { background: #253550; border-color: #4a6080; color: white; }
+  .options li input[type=radio] { accent-color: var(--gold-light); margin-top: 3px; flex-shrink: 0; }
+  .options li input[type=radio]:checked + span { color: white; }
+  .options li:has(input:checked) label { border-color: var(--gold); background: #253550; }
 
-  .opt-letter {
-    min-width: 26px;
-    height: 26px;
-    border: 2px solid var(--rule);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--ink);
-    flex-shrink: 0;
-    margin-top: 2px;
-    transition: all 0.15s;
-  }
-
-  /* ESSAY */
-  .essay-prompt-box {
-    background: var(--blue-dark);
-    color: var(--parchment);
-    padding: 22px 26px;
-    margin-bottom: 16px;
-    border-left: 5px solid var(--gold);
-  }
-  .essay-prompt-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    color: var(--gold-light);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-  .essay-prompt-text { font-size: 1rem; line-height: 1.65; }
-
-  textarea.essay-input {
+  .submit-btn {
+    display: block;
     width: 100%;
-    min-height: 240px;
-    padding: 16px 18px;
-    font-family: 'Source Serif 4', serif;
-    font-size: 0.95rem;
-    line-height: 1.7;
-    border: 1px solid var(--rule);
-    background: var(--parchment);
-    color: var(--ink);
-    resize: vertical;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  textarea.essay-input:focus { border-color: var(--gold); }
-
-  .word-count {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--gold);
-    text-align: right;
-    margin-top: 6px;
-    letter-spacing: 0.06em;
-  }
-  .word-count.warning { color: var(--red); }
-  .word-count.good { color: var(--green); }
-
-  /* SUBMIT ZONE */
-  .submit-zone {
-    background: var(--blue-dark);
-    padding: 30px 28px;
-    margin-top: 40px;
-    text-align: center;
-    border-top: 4px solid var(--gold);
-  }
-  .submit-zone p {
-    color: rgba(245,240,232,0.7);
-    font-size: 0.85rem;
-    margin-bottom: 18px;
-  }
-
-  .btn-primary {
+    margin-top: 36px;
+    padding: 16px;
     background: var(--gold);
-    color: var(--blue-dark);
-    border: none;
-    padding: 14px 40px;
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--gold-light);
-    border: 1px solid var(--gold);
-    padding: 10px 28px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 12px;
-    display: inline-block;
-  }
-  .btn-secondary:hover { background: rgba(201,148,42,0.15); }
-
-  /* LOADING */
-  .grading-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(26,20,16,0.85);
-    z-index: 999;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .grading-overlay.active { display: flex; }
-  .grading-spinner {
-    width: 48px;
-    height: 48px;
-    border: 3px solid rgba(201,148,42,0.3);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .grading-text {
-    color: var(--parchment);
+    color: var(--ink);
     font-family: 'Playfair Display', serif;
     font-size: 1.1rem;
-    text-align: center;
-  }
-  .grading-sub {
-    color: var(--gold-light);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-align: center;
-  }
-
-  /* RESULTS */
-  .results-panel {
-    display: none;
-    margin-top: 40px;
-    border: 2px solid var(--blue-dark);
-  }
-  .results-panel.show { display: block; }
-  .results-header {
-    background: var(--blue-dark);
-    color: var(--parchment);
-    padding: 24px 28px;
-    border-bottom: 3px solid var(--gold);
-  }
-  .results-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 900;
-  }
-  .results-subtitle {
-    font-size: 0.8rem;
-    opacity: 0.65;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.08em;
-    margin-top: 4px;
-  }
-
-  .score-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px;
-    background: var(--rule);
-    border: 1px solid var(--rule);
-  }
-  .score-cell {
-    background: var(--cream);
-    padding: 16px 20px;
-    text-align: center;
-  }
-  .score-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-  .score-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 900;
-    color: var(--blue-dark);
-    line-height: 1;
-  }
-  .score-value.pass { color: var(--green); }
-  .score-value.fail { color: var(--red); }
-  .score-fraction {
-    font-size: 0.75rem;
-    color: #888;
-    font-family: 'JetBrains Mono', monospace;
-    margin-top: 2px;
-  }
-
-  .results-body {
-    padding: 24px 28px;
-    background: var(--cream);
-  }
-  .results-narrative {
-    font-size: 0.97rem;
-    line-height: 1.75;
-    white-space: pre-line;
-    color: var(--ink);
-  }
-  .results-narrative strong { font-weight: 600; color: var(--blue-dark); }
-
-  .feedback-block {
-    margin-top: 20px;
-    padding: 18px 20px;
-    border-left: 4px solid var(--rule);
-    background: var(--parchment);
-  }
-  .feedback-block.correct { border-left-color: var(--green); }
-  .feedback-block.incorrect { border-left-color: var(--red); }
-  .feedback-q-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-  .feedback-q-label.correct { color: var(--green); }
-  .feedback-q-label.incorrect { color: var(--red); }
-
-  /* COPY BUTTON AREA */
-  .copy-zone {
-    display: none;
-    background: #1c2b4a;
-    padding: 20px 28px;
-    margin-top: 0;
-    border-top: 1px solid rgba(201,148,42,0.3);
-    text-align: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .copy-zone.show { display: flex; }
-
-  #copyBtn {
-    background: transparent;
-    color: var(--gold-light);
-    border: 1px solid var(--gold);
-    padding: 10px 28px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  #copyBtn:hover { background: rgba(201,148,42,0.15); }
-  #copyBtn.copied { border-color: var(--green); color: #5cb87a; }
-
-  .error-msg {
-    color: #e07070;
-    font-size: 0.85rem;
-    font-family: 'JetBrains Mono', monospace;
-    padding: 12px 16px;
-    border: 1px solid #8b2020;
-    background: rgba(139,32,32,0.1);
-    margin-top: 16px;
-    display: none;
-  }
-  .error-msg.show { display: block; }
-
-  /* PROGRESS BAR */
-  .progress-bar-wrap {
-    height: 4px;
-    background: rgba(212,200,176,0.4);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--gold);
-    transition: width 0.3s ease;
-    width: 0%;
-  }
-
-  /* TIMER */
-  .timer-bar {
-    display: flex;
-    justify-content: flex-end;
-    padding: 8px 0 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--gold);
-    letter-spacing: 0.08em;
-  }
-  .timer-bar span { opacity: 0.7; margin-right: 6px; }
-  #timerDisplay { font-weight: 600; }
-  #timerDisplay.urgent { color: var(--red); animation: pulse 1s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
-
-  hr.rule {
+    font-weight: 700;
     border: none;
-    border-top: 1px solid var(--rule);
-    margin: 28px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: background .15s;
   }
+  .submit-btn:hover { background: var(--gold-light); }
 
-  @media (max-width: 600px) {
-    .masthead { padding: 20px 16px; }
-    .wrapper { padding: 0 12px 60px; }
-    .score-value { font-size: 1.5rem; }
-    .results-body, .results-header { padding: 16px; }
+  /* ── RESULTS ── */
+  #results { display: none; margin-top: 28px; }
+  .score-banner {
+    text-align: center;
+    padding: 22px;
+    border-radius: 6px;
+    margin-bottom: 24px;
   }
+  .score-banner.pass { background: #1a3a28; border: 2px solid #3a8a5a; }
+  .score-banner.fail { background: #3a1a1a; border: 2px solid #8a3a3a; }
+  .score-banner h3 { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold-light); }
+  .score-banner p { color: #aaa; font-size:.9rem; margin-top:4px; }
+
+  .feedback-block { margin-bottom: 18px; border-radius: 4px; overflow: hidden; }
+  .fb-header {
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    letter-spacing: .06em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+  .fb-header.correct { background: #1e4030; color: #6de0a0; }
+  .fb-header.incorrect { background: #3e1a1a; color: #e07070; }
+  .fb-body {
+    padding: 14px 16px;
+    background: #162230;
+    color: #b0bec8;
+    font-size: .9rem;
+    line-height: 1.65;
+    border-left: 3px solid;
+  }
+  .fb-header.correct + .fb-body { border-color: #3a8a5a; }
+  .fb-header.incorrect + .fb-body { border-color: #8a3a3a; }
+  .fb-body strong { color: var(--gold-light); }
+
+  .copy-block {
+    background: #0e1820;
+    border: 1px solid #2d3f5a;
+    border-radius: 4px;
+    padding: 16px 18px;
+    margin-top: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: #8ab0c8;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .copy-btn {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 18px;
+    background: #2d3f5a;
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: 1px solid #4a6080;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: #3a5070; }
+
+  /* ── UTILITIES ── */
+  code { font-family: 'JetBrains Mono', monospace; font-size: .88em; background: #eee8d8; padding: 1px 6px; border-radius: 3px; color: var(--blue-dark); }
+  .callout {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--blue-dark);
+    background: #f4f0e8;
+    padding: 12px 18px;
+    border-radius: 0 4px 4px 0;
+    margin: 14px 0;
+    font-size: .93rem;
+  }
+  .callout .callout-title { font-family:'JetBrains Mono',monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:4px; }
+  hr.section-rule { border: none; border-top: 1px dashed var(--rule); margin: 28px 0; }
 </style>
 </head>
 <body>
 
-<div class="progress-bar-wrap">
-  <div class="progress-bar-fill" id="progressBar"></div>
+<!-- MASTHEAD -->
+<div class="masthead">
+  <h1>Professor Amren — FTCE GK Prep</h1>
+  <span class="meta">Week 1 · Day 3 · May 1, 2026</span>
 </div>
 
-<header class="masthead">
-  <div>
-    <div class="masthead-title">Professor <span>Amren</span></div>
-    <div class="masthead-sub">FTCE General Knowledge · Week 1 · Day 2</div>
-  </div>
-  <div class="masthead-meta">
-    <div>📅 Wednesday, April 29, 2026</div>
-    <div style="margin-top:4px">⏱ 90 min session</div>
-  </div>
-</header>
+<!-- PROGRESS -->
+<div class="progress-strip">
+  <span class="prog-label">Week 1</span>
+  <div class="pip done" title="Day 1: PEMDAS"></div>
+  <div class="pip done" title="Day 2: Algebra + Pronoun Case"></div>
+  <div class="pip active" title="Day 3: Who/Whom · Semicolons · Number Sense"></div>
+  <div class="pip" title="Day 4"></div>
+  <div class="pip" title="Day 5 – Progress Exam"></div>
+</div>
 
 <div class="wrapper">
 
-  <div class="briefing">
-    <strong>Day 2 Mission Brief</strong> — Based on your diagnostic, today targets your two biggest gaps:
-    PEMDAS (missed Q1) and Pronoun Case (missed Q15). We also advance on Number Sense and
-    introduce Basic Algebra. Complete all questions honestly — no looking anything up.
-    <div class="objectives">
-      <div class="obj-pill">⚠ PEMDAS — Re-teach</div>
-      <div class="obj-pill">⚠ Pronoun Case — Re-teach</div>
-      <div class="obj-pill">+ Number Sense</div>
-      <div class="obj-pill">+ Basic Algebra Intro</div>
-      <div class="obj-pill">+ Reading</div>
+  <!-- ══════════════════════════════════════════
+       SECTION A — ENGLISH LANGUAGE SKILLS
+  ══════════════════════════════════════════ -->
+  <div class="subject-header">
+    <span class="subject-badge els">ELS — English Language Skills</span>
+    <div class="subject-line"></div>
+    <h2>Pronouns &amp; Punctuation</h2>
+  </div>
+
+  <!-- LESSON A-1: WHO / WHOM IN RELATIVE CLAUSES -->
+  <div class="lesson-card">
+    <h3>Lesson A-1 &nbsp;·&nbsp; <em>Who / Whom</em> in Relative Clauses — The Deep Fix</h3>
+
+    <p>You already passed the basic isolation test. What tripped you up on Day 2 (Q11) is the <strong>relative clause trap</strong>: when <em>who/whom</em> sits inside a clause, your brain wants to use the main sentence's grammar — but that's wrong. You must use the grammar <em>inside the clause</em>.</p>
+
+    <div class="rule-box">
+      <span class="label">The Core Rule</span>
+      Identify the role of <em>who/whom</em> <strong>within its own clause only</strong>, then test:<br>
+      → If it acts as the <strong>subject</strong> of that clause → <strong>WHO</strong><br>
+      → If it acts as the <strong>object</strong> of that clause → <strong>WHOM</strong>
+    </div>
+
+    <h3 style="font-size:1rem; border:none; padding:0; margin:18px 0 8px; color:var(--muted);">The 3-Step Method</h3>
+    <ol class="steps">
+      <li><strong>Isolate the relative clause.</strong> Find the part of the sentence that begins with who/whom and ends.</li>
+      <li><strong>Rephrase the clause as a standalone sentence</strong> using <em>he/him</em> (or she/her) in place of who/whom.</li>
+      <li><strong>Test:</strong> Does <em>he</em> (subject) fit → WHO. Does <em>him</em> (object) fit → WHOM.</li>
+    </ol>
+
+    <hr class="section-rule">
+
+    <p><strong>Example 1 (the easy one you know):</strong></p>
+    <div class="compare">
+      <div class="wrong-eg"><span class="eg-label">✗ Wrong</span>"Give the award to <u>whoever</u> deserves it most."</div>
+      <div class="right-eg"><span class="eg-label">✓ Right</span>"Give the award to <u>whoever</u> deserves it most." — <em>he deserves</em> → subject → WHO</div>
+    </div>
+
+    <p><strong>Example 2 (the one that beat you — Q11 type):</strong></p>
+    <p>Sentence: <em>"She is the manager <u>who/whom</u> the board selected."</em></p>
+    <ol class="steps">
+      <li>Isolate the clause: <em>"who/whom the board selected"</em></li>
+      <li>Rephrase: <em>"The board selected <strong>him</strong>."</em></li>
+      <li><em>him</em> = object → <strong>WHOM</strong> ✓</li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">Why students fail this</div>
+      The main subject (<em>she</em>) is clearly subjective, so the brain defaults to <em>who</em> — but the blank isn't acting as the subject of the main clause. It's the object of <em>selected</em> inside the relative clause. Always re-read the clause in isolation.
+    </div>
+
+    <p><strong>Example 3 (double clause — hardest type):</strong></p>
+    <p>Sentence: <em>"The candidate <u>who/whom</u> I think will win is prepared."</em></p>
+    <p>The trap phrase here is <em>"I think"</em> — it's a parenthetical insertion. Strip it out:</p>
+    <p style="padding-left:20px;color:var(--muted);font-style:italic;">"The candidate <u>who/whom</u> will win…" → <em>he will win</em> → SUBJECT → <strong>WHO</strong> ✓</p>
+
+    <div class="rule-box">
+      <span class="label">Pro Tip — Parenthetical Insertions</span>
+      Phrases like <em>"I think," "I believe," "they say," "experts claim"</em> inserted between who/whom and its verb do NOT change the case. Strip them out before testing.
     </div>
   </div>
 
-  <div class="timer-bar"><span>Session timer:</span> <span id="timerDisplay">90:00</span></div>
+  <!-- LESSON A-2: SEMICOLONS — THE REAL RULE -->
+  <div class="lesson-card">
+    <h3>Lesson A-2 &nbsp;·&nbsp; Semicolons — One Rule, No Exceptions</h3>
 
-  <!-- ═══════════════════════════════════════════════
-       SECTION 1: MATHEMATICS
-  ═══════════════════════════════════════════════ -->
-  <div class="section-header">
-    <div class="section-badge">§ 1</div>
-    <div class="section-title">Mathematics</div>
-    <div class="section-score">5 questions · ~25 min</div>
-  </div>
+    <p>Your essay used a semicolon to join a dependent clause to an independent clause. That is always wrong. Semicolons have exactly <strong>one primary job</strong>.</p>
 
-  <!-- Q1 -->
-  <div class="q-card" id="qcard-1">
-    <div class="q-number">
-      Q1 · MATH
-      <span class="q-tag retry">⚠ RETRY — Diagnostic Miss</span>
+    <div class="rule-box">
+      <span class="label">The Only Rule You Need</span>
+      A semicolon joins <strong>two independent clauses</strong> (two complete sentences).<br>
+      Both sides must be able to stand alone as full sentences.
     </div>
-    <div class="q-text">Evaluate the following expression using the correct order of operations (PEMDAS):</div>
-    <div class="math-expr">2 + 3 × (8 − 2)² ÷ 9 − 1</div>
-    <ul class="options">
-      <li><label class="option-label" for="q1a"><input type="radio" name="q1" id="q1a" value="A"><span class="opt-letter">A</span> 10</label></li>
-      <li><label class="option-label" for="q1b"><input type="radio" name="q1" id="q1b" value="B"><span class="opt-letter">B</span> 13</label></li>
-      <li><label class="option-label" for="q1c"><input type="radio" name="q1" id="q1c" value="C"><span class="opt-letter">C</span> 4</label></li>
-      <li><label class="option-label" for="q1d"><input type="radio" name="q1" id="q1d" value="D"><span class="opt-letter">D</span> 19</label></li>
-    </ul>
-  </div>
 
-  <!-- Q2 -->
-  <div class="q-card" id="qcard-2">
-    <div class="q-number">Q2 · MATH <span class="q-tag">Number Sense</span></div>
-    <div class="q-text">Which of the following lists the values in order from <strong>least to greatest</strong>?</div>
-    <ul class="options">
-      <li><label class="option-label" for="q2a"><input type="radio" name="q2" id="q2a" value="A"><span class="opt-letter">A</span> −5/6, −0.8, −3/4, −0.7</label></li>
-      <li><label class="option-label" for="q2b"><input type="radio" name="q2" id="q2b" value="B"><span class="opt-letter">B</span> −0.7, −3/4, −0.8, −5/6</label></li>
-      <li><label class="option-label" for="q2c"><input type="radio" name="q2" id="q2c" value="C"><span class="opt-letter">C</span> −0.8, −5/6, −3/4, −0.7</label></li>
-      <li><label class="option-label" for="q2d"><input type="radio" name="q2" id="q2d" value="D"><span class="opt-letter">D</span> −3/4, −5/6, −0.8, −0.7</label></li>
-    </ul>
-  </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Usage</th><th>Example</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>IC ; IC</td>
+          <td><em>She studied; she passed.</em></td>
+          <td style="color:var(--green);font-weight:600;">✓ Correct</td>
+        </tr>
+        <tr>
+          <td>IC ; conjunctive adverb, IC</td>
+          <td><em>She studied; however, she was nervous.</em></td>
+          <td style="color:var(--green);font-weight:600;">✓ Correct</td>
+        </tr>
+        <tr>
+          <td>IC ; DC</td>
+          <td><em>She passed; because she studied hard.</em></td>
+          <td style="color:var(--red);font-weight:600;">✗ Wrong — DC can't stand alone</td>
+        </tr>
+        <tr>
+          <td>DC ; IC</td>
+          <td><em>Although she was tired; she finished the test.</em></td>
+          <td style="color:var(--red);font-weight:600;">✗ Wrong — DC can't stand alone</td>
+        </tr>
+        <tr>
+          <td>List with internal commas</td>
+          <td><em>Paris, France; Rome, Italy; Madrid, Spain</em></td>
+          <td style="color:var(--green);font-weight:600;">✓ Correct (super-comma use)</td>
+        </tr>
+      </tbody>
+    </table>
 
-  <!-- Q3 -->
-  <div class="q-card" id="qcard-3">
-    <div class="q-number">Q3 · MATH <span class="q-tag">PEMDAS</span></div>
-    <div class="q-text">What is the value of the expression below?</div>
-    <div class="math-expr">18 ÷ 2 × (1 + 2)² − 5</div>
-    <ul class="options">
-      <li><label class="option-label" for="q3a"><input type="radio" name="q3" id="q3a" value="A"><span class="opt-letter">A</span> 76</label></li>
-      <li><label class="option-label" for="q3b"><input type="radio" name="q3" id="q3b" value="B"><span class="opt-letter">B</span> 22</label></li>
-      <li><label class="option-label" for="q3c"><input type="radio" name="q3" id="q3c" value="C"><span class="opt-letter">C</span> 76.5</label></li>
-      <li><label class="option-label" for="q3d"><input type="radio" name="q3" id="q3d" value="D"><span class="opt-letter">D</span> 4</label></li>
-    </ul>
-    <!-- Fix: the options should be distinct -->
-  </div>
+    <p><strong>Quick test:</strong> Cover each side of the semicolon. Can both halves stand alone as complete sentences? Yes → semicolon is fine. No → use a comma, period, or rewrite.</p>
 
-  <!-- Q4 -->
-  <div class="q-card" id="qcard-4">
-    <div class="q-number">Q4 · MATH <span class="q-tag">Number Sense / Percent</span></div>
-    <div class="q-text">A restaurant server earns a base pay of <strong>$120</strong> per shift. During a slow week, her tips were <strong>35% less</strong> than her usual $200 in tips. What was her total earnings for that shift?</div>
-    <ul class="options">
-      <li><label class="option-label" for="q4a"><input type="radio" name="q4" id="q4a" value="A"><span class="opt-letter">A</span> $250</label></li>
-      <li><label class="option-label" for="q4b"><input type="radio" name="q4" id="q4b" value="B"><span class="opt-letter">B</span> $320</label></li>
-      <li><label class="option-label" for="q4c"><input type="radio" name="q4" id="q4c" value="C"><span class="opt-letter">C</span> $190</label></li>
-      <li><label class="option-label" for="q4d"><input type="radio" name="q4" id="q4d" value="D"><span class="opt-letter">D</span> $240</label></li>
-    </ul>
-  </div>
-
-  <!-- Q5 -->
-  <div class="q-card" id="qcard-5">
-    <div class="q-number">Q5 · MATH <span class="q-tag">Basic Algebra</span></div>
-    <div class="q-text">Solve for <em>x</em>:</div>
-    <div class="math-expr">3x − 7 = 2x + 5</div>
-    <ul class="options">
-      <li><label class="option-label" for="q5a"><input type="radio" name="q5" id="q5a" value="A"><span class="opt-letter">A</span> x = 2</label></li>
-      <li><label class="option-label" for="q5b"><input type="radio" name="q5" id="q5b" value="B"><span class="opt-letter">B</span> x = 12</label></li>
-      <li><label class="option-label" for="q5c"><input type="radio" name="q5" id="q5c" value="C"><span class="opt-letter">C</span> x = −2</label></li>
-      <li><label class="option-label" for="q5d"><input type="radio" name="q5" id="q5d" value="D"><span class="opt-letter">D</span> x = 6</label></li>
-    </ul>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SECTION 2: ENGLISH LANGUAGE SKILLS
-  ═══════════════════════════════════════════════ -->
-  <div class="section-header">
-    <div class="section-badge">§ 2</div>
-    <div class="section-title">English Language Skills</div>
-    <div class="section-score">5 questions · ~20 min</div>
-  </div>
-
-  <!-- Q6 -->
-  <div class="q-card" id="qcard-6">
-    <div class="q-number">
-      Q6 · ELS
-      <span class="q-tag retry">⚠ RETRY — Pronoun Case</span>
+    <div class="callout">
+      <div class="callout-title">Conjunctive Adverbs that trigger a semicolon</div>
+      <em>however, therefore, moreover, nevertheless, consequently, furthermore, meanwhile, otherwise, thus, hence</em> — these are NOT coordinating conjunctions. They need a <strong>semicolon before</strong> and a <strong>comma after</strong>.
     </div>
-    <div class="q-text">Choose the sentence that uses the correct pronoun case:</div>
-    <ul class="options">
-      <li><label class="option-label" for="q6a"><input type="radio" name="q6" id="q6a" value="A"><span class="opt-letter">A</span> "The award was presented to Maria and I."</label></li>
-      <li><label class="option-label" for="q6b"><input type="radio" name="q6" id="q6b" value="B"><span class="opt-letter">B</span> "The award was presented to Maria and me."</label></li>
-      <li><label class="option-label" for="q6c"><input type="radio" name="q6" id="q6c" value="C"><span class="opt-letter">C</span> "The award was presented to she and I."</label></li>
-      <li><label class="option-label" for="q6d"><input type="radio" name="q6" id="q6d" value="D"><span class="opt-letter">D</span> "The award was presented to her and I."</label></li>
-    </ul>
   </div>
 
-  <!-- Q7 -->
-  <div class="q-card" id="qcard-7">
-    <div class="q-number">Q7 · ELS <span class="q-tag">Pronoun Case</span></div>
-    <div class="q-text">Select the correct pronoun to complete the sentence:<br><br>"Between you and _____, the new schedule is unrealistic."</div>
-    <ul class="options">
-      <li><label class="option-label" for="q7a"><input type="radio" name="q7" id="q7a" value="A"><span class="opt-letter">A</span> I</label></li>
-      <li><label class="option-label" for="q7b"><input type="radio" name="q7" id="q7b" value="B"><span class="opt-letter">B</span> me</label></li>
-      <li><label class="option-label" for="q7c"><input type="radio" name="q7" id="q7c" value="C"><span class="opt-letter">C</span> myself</label></li>
-      <li><label class="option-label" for="q7d"><input type="radio" name="q7" id="q7d" value="D"><span class="opt-letter">D</span> we</label></li>
-    </ul>
-  </div>
+  <!-- LESSON A-3: INFORMAL OPENERS -->
+  <div class="lesson-card">
+    <h3>Lesson A-3 &nbsp;·&nbsp; Eliminating Informal Openers in Your Essay</h3>
 
-  <!-- Q8 -->
-  <div class="q-card" id="qcard-8">
-    <div class="q-number">Q8 · ELS <span class="q-tag">Subject-Verb Agreement</span></div>
-    <div class="q-text">Choose the sentence with <strong>correct</strong> subject-verb agreement:</div>
-    <ul class="options">
-      <li><label class="option-label" for="q8a"><input type="radio" name="q8" id="q8a" value="A"><span class="opt-letter">A</span> "Neither the manager nor the servers was ready for the rush."</label></li>
-      <li><label class="option-label" for="q8b"><input type="radio" name="q8" id="q8b" value="B"><span class="opt-letter">B</span> "Neither the manager nor the servers were ready for the rush."</label></li>
-      <li><label class="option-label" for="q8c"><input type="radio" name="q8" id="q8c" value="C"><span class="opt-letter">C</span> "Neither the servers nor the manager were ready for the rush."</label></li>
-      <li><label class="option-label" for="q8d"><input type="radio" name="q8" id="q8d" value="D"><span class="opt-letter">D</span> "Neither the servers nor the manager are ready for the rush."</label></li>
-    </ul>
-  </div>
+    <p>Starting a sentence with <strong>"But,"</strong> is informal register. On a college-level writing exam, every sentence must meet a formal standard. Here is the fix for each informal opener type:</p>
 
-  <!-- Q9 -->
-  <div class="q-card" id="qcard-9">
-    <div class="q-number">Q9 · ELS <span class="q-tag">Apostrophes & Possessives</span></div>
-    <div class="q-text">Which sentence uses apostrophes <strong>correctly</strong>?</div>
-    <ul class="options">
-      <li><label class="option-label" for="q9a"><input type="radio" name="q9" id="q9a" value="A"><span class="opt-letter">A</span> "The restaurant's menu is it's own creation."</label></li>
-      <li><label class="option-label" for="q9b"><input type="radio" name="q9" id="q9b" value="B"><span class="opt-letter">B</span> "The restaurants menu is its own creation."</label></li>
-      <li><label class="option-label" for="q9c"><input type="radio" name="q9" id="q9c" value="C"><span class="opt-letter">C</span> "The restaurant's menu is its own creation."</label></li>
-      <li><label class="option-label" for="q9d"><input type="radio" name="q9" id="q9d" value="D"><span class="opt-letter">D</span> "The restaurant's menu is their own creation."</label></li>
-    </ul>
-  </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Informal Opener</th><th>Formal Replacement</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>But, this is wrong.</code></td>
+          <td><em>However, this approach is flawed. / Nevertheless, this argument fails to account for…</em></td>
+        </tr>
+        <tr>
+          <td><code>And, teachers also need…</code></td>
+          <td><em>Furthermore, teachers must also… / In addition, educators require…</em></td>
+        </tr>
+        <tr>
+          <td><code>So, it is clear that…</code></td>
+          <td><em>Therefore, it is evident that… / Consequently, one can conclude…</em></td>
+        </tr>
+        <tr>
+          <td><code>Also, students benefit…</code></td>
+          <td><em>Moreover, students stand to benefit… / Additionally, students gain…</em></td>
+        </tr>
+      </tbody>
+    </table>
 
-  <!-- Q10 -->
-  <div class="q-card" id="qcard-10">
-    <div class="q-number">Q10 · ELS <span class="q-tag">Sentence Error</span></div>
-    <div class="q-text">Identify the sentence that contains a <strong>comma splice</strong>:</div>
-    <ul class="options">
-      <li><label class="option-label" for="q10a"><input type="radio" name="q10" id="q10a" value="A"><span class="opt-letter">A</span> "She trained for months; consequently, she passed the exam."</label></li>
-      <li><label class="option-label" for="q10b"><input type="radio" name="q10" id="q10b" value="B"><span class="opt-letter">B</span> "She trained for months, she passed the exam."</label></li>
-      <li><label class="option-label" for="q10c"><input type="radio" name="q10" id="q10c" value="C"><span class="opt-letter">C</span> "Because she trained for months, she passed the exam."</label></li>
-      <li><label class="option-label" for="q10d"><input type="radio" name="q10" id="q10d" value="D"><span class="opt-letter">D</span> "She trained for months and passed the exam."</label></li>
-    </ul>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SECTION 3: READING
-  ═══════════════════════════════════════════════ -->
-  <div class="section-header">
-    <div class="section-badge">§ 3</div>
-    <div class="section-title">Reading Comprehension</div>
-    <div class="section-score">3 questions · ~15 min</div>
-  </div>
-
-  <div class="passage-box">
-    <div class="passage-label">📖 Passage — Read carefully before answering</div>
-    The concept of "mise en place" — a French phrase meaning "everything in its place" — originated in professional kitchens but has since become a productivity philosophy adopted far beyond the culinary world. In high-volume restaurants, cooks prep and organize every ingredient before service begins, ensuring that the chaos of a rush does not derail execution. The practice demands not only physical organization but a particular mental discipline: anticipating problems before they arise and eliminating variables that could cause failure under pressure.
-    <br><br>
-    Proponents argue that mise en place trains a kind of structured thinking that transfers to any complex, high-stakes environment. A surgeon who lays out instruments before an operation, or a teacher who prepares materials before students arrive, is applying the same underlying principle. Critics, however, caution that rigid pre-planning can reduce adaptability; in fast-changing situations, over-preparation may leave one unable to pivot when circumstances shift unexpectedly.
-  </div>
-
-  <!-- Q11 -->
-  <div class="q-card" id="qcard-11">
-    <div class="q-number">Q11 · READING <span class="q-tag">Main Idea</span></div>
-    <div class="q-text">Which of the following best states the <strong>central idea</strong> of this passage?</div>
-    <ul class="options">
-      <li><label class="option-label" for="q11a"><input type="radio" name="q11" id="q11a" value="A"><span class="opt-letter">A</span> Mise en place is a French cooking technique used exclusively in professional kitchens.</label></li>
-      <li><label class="option-label" for="q11b"><input type="radio" name="q11" id="q11b" value="B"><span class="opt-letter">B</span> Mise en place represents a mindset of structured preparation that applies broadly, though its limits are debated.</label></li>
-      <li><label class="option-label" for="q11c"><input type="radio" name="q11" id="q11c" value="C"><span class="opt-letter">C</span> Rigid pre-planning is harmful in fast-changing environments and should be avoided.</label></li>
-      <li><label class="option-label" for="q11d"><input type="radio" name="q11" id="q11d" value="D"><span class="opt-letter">D</span> Surgeons and teachers have always used mise en place without knowing its name.</label></li>
-    </ul>
-  </div>
-
-  <!-- Q12 -->
-  <div class="q-card" id="qcard-12">
-    <div class="q-number">Q12 · READING <span class="q-tag">Inference</span></div>
-    <div class="q-text">Based on the passage, what can be <strong>inferred</strong> about the author's view of mise en place?</div>
-    <ul class="options">
-      <li><label class="option-label" for="q12a"><input type="radio" name="q12" id="q12a" value="A"><span class="opt-letter">A</span> The author strongly advocates for mise en place in all professions.</label></li>
-      <li><label class="option-label" for="q12b"><input type="radio" name="q12" id="q12b" value="B"><span class="opt-letter">B</span> The author presents the concept's value while acknowledging legitimate criticism of it.</label></li>
-      <li><label class="option-label" for="q12c"><input type="radio" name="q12" id="q12c" value="C"><span class="opt-letter">C</span> The author believes critics of mise en place are wrong.</label></li>
-      <li><label class="option-label" for="q12d"><input type="radio" name="q12" id="q12d" value="D"><span class="opt-letter">D</span> The author is indifferent to the topic and presents no perspective.</label></li>
-    </ul>
-  </div>
-
-  <!-- Q13 -->
-  <div class="q-card" id="qcard-13">
-    <div class="q-number">Q13 · READING <span class="q-tag">Vocabulary in Context</span></div>
-    <div class="q-text">As used in the passage, the word <strong>"pivot"</strong> most nearly means:</div>
-    <ul class="options">
-      <li><label class="option-label" for="q13a"><input type="radio" name="q13" id="q13a" value="A"><span class="opt-letter">A</span> rotate physically</label></li>
-      <li><label class="option-label" for="q13b"><input type="radio" name="q13" id="q13b" value="B"><span class="opt-letter">B</span> adjust one's approach in response to new conditions</label></li>
-      <li><label class="option-label" for="q13c"><input type="radio" name="q13" id="q13c" value="C"><span class="opt-letter">C</span> abandon a plan entirely</label></li>
-      <li><label class="option-label" for="q13d"><input type="radio" name="q13" id="q13d" value="D"><span class="opt-letter">D</span> prepare more thoroughly</label></li>
-    </ul>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SECTION 4: ESSAY
-  ═══════════════════════════════════════════════ -->
-  <div class="section-header">
-    <div class="section-badge">§ 4</div>
-    <div class="section-title">Essay Subtest</div>
-    <div class="section-score">1 prompt + 1 MC · ~30 min</div>
-  </div>
-
-  <!-- Q14 Essay MC -->
-  <div class="q-card" id="qcard-14">
-    <div class="q-number">Q14 · ESSAY MC <span class="q-tag">Thesis Strength</span></div>
-    <div class="q-text">Which of the following is the <strong>strongest thesis statement</strong> for an essay responding to this prompt:<br><br><em>"Should students be required to take financial literacy courses in high school? Support your position with specific reasons and examples."</em></div>
-    <ul class="options">
-      <li><label class="option-label" for="q14a"><input type="radio" name="q14" id="q14a" value="A"><span class="opt-letter">A</span> "In this essay, I will discuss whether financial literacy should be taught in high school."</label></li>
-      <li><label class="option-label" for="q14b"><input type="radio" name="q14" id="q14b" value="B"><span class="opt-letter">B</span> "Financial literacy is important and students should probably learn it."</label></li>
-      <li><label class="option-label" for="q14c"><input type="radio" name="q14" id="q14c" value="C"><span class="opt-letter">C</span> "High school students should be required to complete a financial literacy course because it equips them with budgeting skills, reduces long-term debt, and prepares them for independent adult life."</label></li>
-      <li><label class="option-label" for="q14d"><input type="radio" name="q14" id="q14d" value="D"><span class="opt-letter">D</span> "There are many reasons for and against requiring financial literacy in high school."</label></li>
-    </ul>
-  </div>
-
-  <!-- Q15 Essay Write -->
-  <div class="q-card" id="qcard-15">
-    <div class="q-number">Q15 · ESSAY <span class="q-tag">Written Response — 30 min</span></div>
-    <div class="essay-prompt-box">
-      <div class="essay-prompt-label">📝 Official Essay Prompt</div>
-      <div class="essay-prompt-text">
-        Some educators believe that students learn more effectively through hands-on, real-world experiences than through traditional classroom instruction. Others argue that structured academic learning provides the foundational knowledge that makes real-world application meaningful.
-        <br><br>
-        <strong>In your essay, take a position on this issue and support it with specific reasons and examples.</strong> Your essay will be evaluated on focus, organization, support, and conventions.
-      </div>
+    <div class="rule-box">
+      <span class="label">Essay Register Rule</span>
+      FANBOYS (For, And, Nor, But, Or, Yet, So) are <strong>coordinating conjunctions</strong> — they belong <em>inside</em> a sentence after a comma, not as sentence openers in formal writing. Swap every one for a conjunctive adverb.
     </div>
-    <textarea class="essay-input" id="essayInput" placeholder="Begin writing your essay here. Aim for 300–500 words. Remember: strong thesis, two body paragraphs with specific examples, and a clear conclusion."></textarea>
-    <div class="word-count" id="wordCount">0 words · Target: 300–500</div>
   </div>
 
-  <!-- SUBMIT -->
-  <div class="submit-zone">
-    <p>Answer all 15 questions before submitting. Professor Amren's AI will grade your responses immediately.</p>
-    <button class="btn-primary" id="submitBtn" onclick="submitExam()">Submit for Grading ✦</button>
-    <div class="error-msg" id="errorMsg"></div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION B — MATHEMATICS
+  ══════════════════════════════════════════ -->
+  <div class="subject-header" style="margin-top:60px;">
+    <span class="subject-badge math">Mathematics</span>
+    <div class="subject-line"></div>
+    <h2>Number Sense &amp; the Number Line</h2>
   </div>
 
-  <!-- RESULTS -->
-  <div class="results-panel" id="resultsPanel">
-    <div class="results-header">
-      <div class="results-title">Grade Report — Day 2</div>
-      <div class="results-subtitle">PROFESSOR AMREN · FTCE GK WEEK 1</div>
+  <!-- LESSON B-1: NUMBER TYPES -->
+  <div class="lesson-card">
+    <h3>Lesson B-1 &nbsp;·&nbsp; Number Types — The Nested Set</h3>
+
+    <p>The GK test will ask you to classify numbers or place them on a number line. Think of number sets as <strong>nested containers</strong> — each set contains everything inside it.</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Set</th><th>What It Contains</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Natural (Counting)</strong></td><td>Positive whole numbers</td><td>1, 2, 3, 4…</td></tr>
+        <tr><td><strong>Whole</strong></td><td>Natural + zero</td><td>0, 1, 2, 3…</td></tr>
+        <tr><td><strong>Integers</strong></td><td>Whole + negatives</td><td>…−2, −1, 0, 1, 2…</td></tr>
+        <tr><td><strong>Rational</strong></td><td>Any number expressible as p/q (fraction)</td><td>½, −3, 0.75, 0.3̄</td></tr>
+        <tr><td><strong>Irrational</strong></td><td>Cannot be expressed as a fraction; infinite non-repeating decimals</td><td>√2, π, e</td></tr>
+        <tr><td><strong>Real</strong></td><td>All rational + all irrational</td><td>Everything on the number line</td></tr>
+      </tbody>
+    </table>
+
+    <div class="rule-box">
+      <span class="label">The Membership Test</span>
+      Every integer is also rational (e.g., −4 = −4/1). Every natural number is also whole, integer, and rational. The sets are nested:<br>
+      <code>Natural ⊂ Whole ⊂ Integer ⊂ Rational ⊂ Real</code>
     </div>
-    <div class="score-grid" id="scoreGrid"></div>
-    <div class="results-body">
-      <div class="results-narrative" id="resultsNarrative">Grading in progress…</div>
+
+    <div class="callout">
+      <div class="callout-title">Common Trap</div>
+      <strong>Is √4 irrational?</strong> No — √4 = 2, which is a natural number. Always simplify before classifying. Only square roots that don't resolve to whole numbers are irrational (e.g., √2, √3, √5, √7).
     </div>
-    <div class="copy-zone" id="copyZone">
-      <button id="copyBtn" onclick="copyReport()">📋 Copy Grade Report</button>
+  </div>
+
+  <!-- LESSON B-2: NUMBER LINE & COMPARING -->
+  <div class="lesson-card">
+    <h3>Lesson B-2 &nbsp;·&nbsp; Comparing &amp; Ordering Real Numbers</h3>
+
+    <p>Numbers increase left → right on a number line. To compare mixed types (fractions, decimals, negatives), convert everything to decimals first.</p>
+
+    <div class="rule-box">
+      <span class="label">Ordering Method</span>
+      1. Convert all values to decimals.<br>
+      2. Plot or sort smallest to largest.<br>
+      3. Negative numbers closer to zero are <em>greater</em> (−1 > −5).
+    </div>
+
+    <p><strong>Worked Example:</strong> Order these from least to greatest: <code>−½, 0.4, −0.6, ¾, −1</code></p>
+    <ol class="steps">
+      <li>Convert: −½ = −0.5, ¾ = 0.75</li>
+      <li>All values: −1, −0.6, −0.5, 0.4, 0.75</li>
+      <li>Order: <strong>−1 &lt; −0.6 &lt; −½ &lt; 0.4 &lt; ¾</strong></li>
+    </ol>
+
+    <p><strong>Absolute Value reminder:</strong> |−7| = 7. Absolute value = distance from zero, always positive.</p>
+
+    <div class="callout">
+      <div class="callout-title">Exam shortcut for fractions</div>
+      To compare two fractions quickly, <strong>cross-multiply</strong>:<br>
+      Is 3/7 &gt; 5/11? → 3 × 11 = 33 vs. 5 × 7 = 35 → 33 &lt; 35 → <strong>3/7 &lt; 5/11</strong>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       QUIZ
+  ══════════════════════════════════════════ -->
+  <div class="quiz-section">
+    <h2>Day 3 Quiz</h2>
+    <div class="quiz-meta">12 Questions &nbsp;·&nbsp; ELS (8) + Math (4) &nbsp;·&nbsp; No time limit — accuracy first</div>
+
+    <!-- Q1 -->
+    <div class="q-block" id="q1">
+      <div class="q-number">Question 1 of 12 — ELS: Who/Whom</div>
+      <div class="q-text">Select the correct word: <em>"The employee <u>___</u> the supervisor recommended received a promotion."</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q1" value="A"><span>A) who</span></label></li>
+        <li><label><input type="radio" name="q1" value="B"><span>B) whom</span></label></li>
+        <li><label><input type="radio" name="q1" value="C"><span>C) whoever</span></label></li>
+        <li><label><input type="radio" name="q1" value="D"><span>D) whomever</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block" id="q2">
+      <div class="q-number">Question 2 of 12 — ELS: Who/Whom</div>
+      <div class="q-text">Select the correct word: <em>"She is the only candidate <u>___</u> I believe can lead the department."</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q2" value="A"><span>A) whom</span></label></li>
+        <li><label><input type="radio" name="q2" value="B"><span>B) who</span></label></li>
+        <li><label><input type="radio" name="q2" value="C"><span>C) that</span></label></li>
+        <li><label><input type="radio" name="q2" value="D"><span>D) which</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block" id="q3">
+      <div class="q-number">Question 3 of 12 — ELS: Who/Whom</div>
+      <div class="q-text">Select the correct word: <em>"To <u>___</u> should I address this complaint?"</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q3" value="A"><span>A) who</span></label></li>
+        <li><label><input type="radio" name="q3" value="B"><span>B) whom</span></label></li>
+        <li><label><input type="radio" name="q3" value="C"><span>C) whoever</span></label></li>
+        <li><label><input type="radio" name="q3" value="D"><span>D) whomever</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-block" id="q4">
+      <div class="q-number">Question 4 of 12 — ELS: Semicolons</div>
+      <div class="q-text">Which sentence uses a semicolon <strong>correctly</strong>?</div>
+      <ul class="options">
+        <li><label><input type="radio" name="q4" value="A"><span>A) She was exhausted; because she had worked a double shift.</span></label></li>
+        <li><label><input type="radio" name="q4" value="B"><span>B) The restaurant was full; therefore, we waited at the bar.</span></label></li>
+        <li><label><input type="radio" name="q4" value="C"><span>C) He ordered the steak; and fries on the side.</span></label></li>
+        <li><label><input type="radio" name="q4" value="D"><span>D) Although she was tired; she stayed until close.</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block" id="q5">
+      <div class="q-number">Question 5 of 12 — ELS: Semicolons</div>
+      <div class="q-text">Which sentence has an error in punctuation?</div>
+      <ul class="options">
+        <li><label><input type="radio" name="q5" value="A"><span>A) The training was long; however, the staff appreciated it.</span></label></li>
+        <li><label><input type="radio" name="q5" value="B"><span>B) He finished his shift; then he closed out the register.</span></label></li>
+        <li><label><input type="radio" name="q5" value="C"><span>C) She studied for the test; she felt confident going in.</span></label></li>
+        <li><label><input type="radio" name="q5" value="D"><span>D) The schedule was posted; but the manager forgot to sign it.</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block" id="q6">
+      <div class="q-number">Question 6 of 12 — ELS: Semicolons</div>
+      <div class="q-text">Choose the correctly punctuated version of this list: <em>The team included servers from Miami Florida bartenders from Tampa Florida and managers from Orlando Florida.</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q6" value="A"><span>A) The team included servers from Miami, Florida, bartenders from Tampa, Florida, and managers from Orlando, Florida.</span></label></li>
+        <li><label><input type="radio" name="q6" value="B"><span>B) The team included servers from Miami, Florida; bartenders from Tampa, Florida; and managers from Orlando, Florida.</span></label></li>
+        <li><label><input type="radio" name="q6" value="C"><span>C) The team included servers from Miami Florida; bartenders from Tampa Florida; and managers from Orlando Florida.</span></label></li>
+        <li><label><input type="radio" name="q6" value="D"><span>D) The team included servers from Miami, Florida: bartenders from Tampa, Florida: managers from Orlando, Florida.</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block" id="q7">
+      <div class="q-number">Question 7 of 12 — ELS: Informal Openers</div>
+      <div class="q-text">Which revision best replaces the informal opener in this sentence? <em>"But, technology in classrooms has also created distractions for students."</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q7" value="A"><span>A) However, technology in classrooms has also created distractions for students.</span></label></li>
+        <li><label><input type="radio" name="q7" value="B"><span>B) Yet but, technology in classrooms has also created distractions for students.</span></label></li>
+        <li><label><input type="radio" name="q7" value="C"><span>C) Technology in classrooms, but, has also created distractions for students.</span></label></li>
+        <li><label><input type="radio" name="q7" value="D"><span>D) On the other hand but technology in classrooms has created distractions for students.</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-block" id="q8">
+      <div class="q-number">Question 8 of 12 — ELS: Formal Register / Thesis</div>
+      <div class="q-text">Which thesis statement is the <strong>strongest and most formal</strong> for a college-level essay?</div>
+      <ul class="options">
+        <li><label><input type="radio" name="q8" value="A"><span>A) "I think that mandatory teacher training programs might possibly lead to better student outcomes."</span></label></li>
+        <li><label><input type="radio" name="q8" value="B"><span>B) "In this essay, I will discuss the benefits of mandatory teacher training programs."</span></label></li>
+        <li><label><input type="radio" name="q8" value="C"><span>C) "Mandatory teacher training programs improve student outcomes by standardizing instructional quality, increasing educator confidence, and reducing achievement gaps."</span></label></li>
+        <li><label><input type="radio" name="q8" value="D"><span>D) "It has been argued by many people that teacher training programs are important for students."</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-block" id="q9">
+      <div class="q-number">Question 9 of 12 — Math: Number Classification</div>
+      <div class="q-text">Which of the following is <strong>irrational</strong>?</div>
+      <ul class="options">
+        <li><label><input type="radio" name="q9" value="A"><span>A) √9</span></label></li>
+        <li><label><input type="radio" name="q9" value="B"><span>B) 0.3333… (repeating)</span></label></li>
+        <li><label><input type="radio" name="q9" value="C"><span>C) √5</span></label></li>
+        <li><label><input type="radio" name="q9" value="D"><span>D) −7/2</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-block" id="q10">
+      <div class="q-number">Question 10 of 12 — Math: Number Classification</div>
+      <div class="q-text">A number is described as follows: it is a whole number, an integer, and a rational number, but it is <strong>NOT</strong> a natural number. Which number fits?</div>
+      <ul class="options">
+        <li><label><input type="radio" name="q10" value="A"><span>A) 5</span></label></li>
+        <li><label><input type="radio" name="q10" value="B"><span>B) −3</span></label></li>
+        <li><label><input type="radio" name="q10" value="C"><span>C) 0</span></label></li>
+        <li><label><input type="radio" name="q10" value="D"><span>D) ½</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-block" id="q11">
+      <div class="q-number">Question 11 of 12 — Math: Ordering Real Numbers</div>
+      <div class="q-text">Order these values from <strong>least to greatest</strong>: <em>−¾, 0.5, −0.8, ⅔</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q11" value="A"><span>A) −0.8, −¾, 0.5, ⅔</span></label></li>
+        <li><label><input type="radio" name="q11" value="B"><span>B) −¾, −0.8, 0.5, ⅔</span></label></li>
+        <li><label><input type="radio" name="q11" value="C"><span>C) ⅔, 0.5, −¾, −0.8</span></label></li>
+        <li><label><input type="radio" name="q11" value="D"><span>D) −0.8, −¾, ⅔, 0.5</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-block" id="q12">
+      <div class="q-number">Question 12 of 12 — Math: Comparing Fractions</div>
+      <div class="q-text">Which correctly orders these three values from greatest to least? <em>5/8, 3/5, 7/12</em></div>
+      <ul class="options">
+        <li><label><input type="radio" name="q12" value="A"><span>A) 3/5 &gt; 5/8 &gt; 7/12</span></label></li>
+        <li><label><input type="radio" name="q12" value="B"><span>B) 5/8 &gt; 7/12 &gt; 3/5</span></label></li>
+        <li><label><input type="radio" name="q12" value="C"><span>C) 5/8 &gt; 3/5 &gt; 7/12</span></label></li>
+        <li><label><input type="radio" name="q12" value="D"><span>D) 7/12 &gt; 3/5 &gt; 5/8</span></label></li>
+      </ul>
+    </div>
+
+    <button class="submit-btn" onclick="gradeQuiz()">Submit Quiz</button>
+
+    <!-- RESULTS -->
+    <div id="results">
+      <div id="scoreBanner" class="score-banner"></div>
+      <div id="feedbackBlocks"></div>
+      <div class="copy-block" id="copyBlock"></div>
+      <button class="copy-btn" onclick="copyResults()">Copy Results for Professor Amren</button>
     </div>
   </div>
 
 </div><!-- /wrapper -->
 
-<!-- OVERLAY -->
-<div class="grading-overlay" id="gradingOverlay">
-  <div class="grading-spinner"></div>
-  <div class="grading-text">Professor Amren is grading…</div>
-  <div class="grading-sub">Analyzing your responses · Please wait</div>
-</div>
-
 <script>
-// ─────────────────────────────────────────────
-// ANSWER KEY
-// ─────────────────────────────────────────────
 const ANSWER_KEY = {
-  q1: 'B',  // 2 + 3×36÷9 − 1 = 2+12−1 = 13
-  q2: 'A',  // −5/6≈−0.833, −0.8, −3/4=−0.75, −0.7
-  q3: 'A',  // 18÷2×9−5 = 9×9−5 = 81−5 = 76
-  q4: 'A',  // tips = 200×0.65 = 130; total = 120+130 = 250
-  q5: 'B',  // 3x−2x = 5+7 → x=12
-  q6: 'B',  // object of preposition → me
-  q7: 'B',  // between is preposition → me
-  q8: 'B',  // OR/NOR: verb agrees with nearer subject (servers=plural → were)
-  q9: 'C',  // restaurant's (possessive) + its (possessive pronoun, no apostrophe)
-  q10: 'B', // two ICs joined by only a comma = comma splice
-  q11: 'B', // central idea: broadly applicable, debated
-  q12: 'B', // balanced perspective
-  q13: 'B', // adjust approach
-  q14: 'C', // specific, arguable, previews 3 points
+  q1:  { correct: 'B', topic: 'Who/Whom',
+         explanation: 'Isolate the clause: "whom the supervisor recommended." Rephrase: "the supervisor recommended <strong>him</strong>" → him = object → WHOM.' },
+  q2:  { correct: 'B', topic: 'Who/Whom — Parenthetical',
+         explanation: 'Strip out the parenthetical "I believe." Remaining clause: "___ can lead the department." Rephrase: "<strong>he</strong> can lead" → subject → WHO.' },
+  q3:  { correct: 'B', topic: 'Who/Whom — Preposition',
+         explanation: '"To" is a preposition requiring an object. Prepositions always take the objective case. "To him" → him = objective → WHOM. This is also the pattern you learned Day 2.' },
+  q4:  { correct: 'B', topic: 'Semicolons — Conjunctive Adverb',
+         explanation: 'B is correct: two ICs joined with a semicolon + conjunctive adverb (<em>therefore</em>) + comma. A is wrong: "because she had worked" is a DC — cannot follow a semicolon. C is wrong: "and fries on the side" is not a complete sentence. D is wrong: "Although she was tired" is a DC.' },
+  q5:  { correct: 'D', topic: 'Semicolons — FANBOYS Error',
+         explanation: 'FANBOYS (but, and, or…) require a COMMA before them when joining two ICs — not a semicolon. Correct: "The schedule was posted, but the manager forgot to sign it."' },
+  q6:  { correct: 'B', topic: 'Semicolons — Super-Comma in Lists',
+         explanation: 'When list items already contain commas (city, state), use semicolons between items to prevent confusion. B is correct.' },
+  q7:  { correct: 'A', topic: 'Informal Openers',
+         explanation: '"However" is the correct formal conjunctive adverb to replace the coordinating conjunction "But" at the start of a sentence. It carries the same contrastive meaning in formal register.' },
+  q8:  { correct: 'C', topic: 'Formal Thesis',
+         explanation: 'C states a specific, arguable position and previews three supporting points. A hedges ("might possibly"). B announces the essay instead of arguing. D uses passive attribution ("it has been argued") — the exact error in your diagnostic and Day 2 essay.' },
+  q9:  { correct: 'C', topic: 'Number Classification — Irrational',
+         explanation: '√9 = 3 (rational, natural). 0.333… = 1/3 (rational — repeating). −7/2 = −3.5 (rational — terminates). √5 ≈ 2.236… is a non-terminating, non-repeating decimal that cannot be written as a fraction → IRRATIONAL.' },
+  q10: { correct: 'C', topic: 'Number Classification — Zero',
+         explanation: 'Zero (0) is a whole number but NOT a natural number (natural numbers start at 1). It is also an integer and rational (0 = 0/1). Negative integers are NOT whole numbers. ½ is not a whole number.' },
+  q11: { correct: 'A', topic: 'Ordering Real Numbers',
+         explanation: 'Convert all to decimals: −¾ = −0.75, 0.5 = 0.5, −0.8 = −0.8, ⅔ ≈ 0.667. Order: −0.8 < −0.75 < 0.5 < 0.667 → <strong>−0.8, −¾, 0.5, ⅔</strong>.' },
+  q12: { correct: 'C', topic: 'Comparing Fractions — Cross-Multiply',
+         explanation: 'Convert to decimals: 5/8 = 0.625, 3/5 = 0.6, 7/12 ≈ 0.583. Greatest to least: <strong>5/8 > 3/5 > 7/12</strong>. Cross-multiply check: 5×5 = 25 vs 3×8 = 24 → 5/8 > 3/5 ✓' }
 };
 
-const EXPLANATIONS = {
-  q1: `<strong>Correct: B (13)</strong><br>PEMDAS step-by-step:<br>
-    1. <em>Parentheses</em>: (8−2) = 6<br>
-    2. <em>Exponent</em>: 6² = 36<br>
-    3. <em>Left-to-right ×÷</em>: 3×36 = 108, then 108÷9 = 12<br>
-    4. <em>Left-to-right +−</em>: 2+12 = 14, then 14−1 = <strong>13</strong><br>
-    Common trap: doing addition before multiplication.`,
+function gradeQuiz() {
+  const questions = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12'];
+  let score = 0;
+  let unanswered = [];
+  let feedbackHTML = '';
+  let copyLines = ['DAY 3 QUIZ RESULTS — May 1, 2026', '─────────────────────────────────'];
 
-  q2: `<strong>Correct: A</strong><br>
-    Convert to decimals: −5/6 ≈ −0.833 · −0.8 = −0.800 · −3/4 = −0.750 · −0.7 = −0.700<br>
-    On a number line, the most negative number is <em>least</em>.<br>
-    Order: −0.833, −0.800, −0.750, −0.700 → −5/6, −0.8, −3/4, −0.7 ✔`,
+  for (let q of questions) {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if (!selected) { unanswered.push(q); continue; }
 
-  q3: `<strong>Correct: A (76)</strong><br>
-    1. <em>Parentheses</em>: (1+2) = 3<br>
-    2. <em>Exponent</em>: 3² = 9<br>
-    3. <em>Left-to-right ÷×</em>: 18÷2 = 9, then 9×9 = 81<br>
-    4. <em>Subtraction</em>: 81−5 = <strong>76</strong>`,
+    const answer = selected.value;
+    const key = ANSWER_KEY[q];
+    const isCorrect = answer === key.correct;
+    if (isCorrect) score++;
 
-  q4: `<strong>Correct: A ($250)</strong><br>
-    Tips reduced by 35%: $200 × (1 − 0.35) = $200 × 0.65 = <strong>$130</strong><br>
-    Total: $120 base + $130 tips = <strong>$250</strong>`,
+    const qNum = q.replace('q','');
+    const label = isCorrect ? '✓ CORRECT' : `✗ INCORRECT (You: ${answer} | Correct: ${key.correct})`;
+    const className = isCorrect ? 'correct' : 'incorrect';
 
-  q5: `<strong>Correct: B (x = 12)</strong><br>
-    3x − 7 = 2x + 5<br>
-    Subtract 2x from both sides: x − 7 = 5<br>
-    Add 7 to both sides: x = <strong>12</strong>`,
+    feedbackHTML += `
+      <div class="feedback-block">
+        <div class="fb-header ${className}">Q${qNum} — ${key.topic} &nbsp;|&nbsp; ${label}</div>
+        <div class="fb-body">${key.explanation}</div>
+      </div>`;
 
-  q6: `<strong>Correct: B</strong><br>
-    "Presented to" is a prepositional phrase → requires <em>objective case</em>.<br>
-    Objective pronouns: me, him, her, us, them.<br>
-    <em>Quick test</em>: Remove "Maria and" — "presented to I" ✗ · "presented to me" ✔`,
-
-  q7: `<strong>Correct: B (me)</strong><br>
-    "Between" is a preposition. After any preposition, use <em>objective case</em>.<br>
-    Rule: Between you and <em>me</em> (NOT "I"). "Between you and I" is one of the most common errors on this test.`,
-
-  q8: `<strong>Correct: B</strong><br>
-    With OR/NOR compounds, the verb agrees with the <em>nearer subject</em>.<br>
-    "Neither the manager [singular] nor the servers [plural] <em>were</em>" — servers is closer → plural → WERE ✔<br>
-    Choice C flips the order: "neither the servers nor the manager" → manager is nearer (singular) → <em>was</em>.`,
-
-  q9: `<strong>Correct: C</strong><br>
-    <em>restaurant's</em> = singular possessive ✔<br>
-    <em>its</em> = possessive pronoun (no apostrophe) ✔<br>
-    "it's" always means "it is" — never use it for possession.`,
-
-  q10: `<strong>Correct: B</strong><br>
-    A comma splice = two independent clauses joined <em>only</em> by a comma.<br>
-    "She trained for months, she passed the exam." — both sides are complete sentences. ✗<br>
-    Fix: add a conjunction ("…months, <em>so</em> she passed") or use a semicolon.`,
-
-  q11: `<strong>Correct: B</strong><br>
-    The passage opens with the kitchen origin, then expands to other professions, then presents criticism. That arc — broad applicability + debate — is the central idea. Choice A is too narrow (kitchen only). Choice C overstates the critic's view.`,
-
-  q12: `<strong>Correct: B</strong><br>
-    The author uses "proponents argue" and "critics caution" — balanced language. No strong advocacy is present. B is the most accurate inference.`,
-
-  q13: `<strong>Correct: B</strong><br>
-    Context: "unable to pivot when circumstances shift unexpectedly" — this is about adjusting a strategy, not literally rotating. B matches the context precisely.`,
-
-  q14: `<strong>Correct: C</strong><br>
-    A strong thesis: (1) takes a clear position, (2) is specific and arguable, (3) previews supporting points.<br>
-    A is a "plan to discuss" — weak. B is vague ("probably"). D is neutral/both-sides — not a thesis. C names 3 specific reasons. ✔`,
-};
-
-// ─────────────────────────────────────────────
-// TIMER
-// ─────────────────────────────────────────────
-let timeLeft = 90 * 60;
-let timerInterval = setInterval(() => {
-  timeLeft--;
-  const m = Math.floor(timeLeft / 60);
-  const s = timeLeft % 60;
-  const el = document.getElementById('timerDisplay');
-  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  if (timeLeft <= 600) el.classList.add('urgent');
-  if (timeLeft <= 0) clearInterval(timerInterval);
-}, 1000);
-
-// ─────────────────────────────────────────────
-// PROGRESS
-// ─────────────────────────────────────────────
-function updateProgress() {
-  let answered = 0;
-  const total = 15;
-  for (let i = 1; i <= 14; i++) {
-    if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+    copyLines.push(`Q${qNum} [${key.topic}]: ${label}`);
   }
-  if (document.getElementById('essayInput').value.trim().length > 30) answered++;
-  document.getElementById('progressBar').style.width = `${(answered/total)*100}%`;
-}
 
-// ─────────────────────────────────────────────
-// RADIO STYLING
-// ─────────────────────────────────────────────
-document.querySelectorAll('input[type=radio]').forEach(radio => {
-  radio.addEventListener('change', function() {
-    const name = this.name;
-    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
-      r.parentElement.classList.remove('selected');
-    });
-    this.parentElement.classList.add('selected');
-    const qnum = name.replace('q','');
-    document.getElementById(`qcard-${qnum}`)?.classList.add('answered');
-    updateProgress();
-  });
-});
-
-// ─────────────────────────────────────────────
-// WORD COUNT
-// ─────────────────────────────────────────────
-document.getElementById('essayInput').addEventListener('input', function() {
-  const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
-  const el = document.getElementById('wordCount');
-  el.textContent = `${words} words · Target: 300–500`;
-  el.className = 'word-count';
-  if (words < 150) el.classList.add('warning');
-  else if (words >= 300 && words <= 500) el.classList.add('good');
-  updateProgress();
-});
-
-// ─────────────────────────────────────────────
-// GRADE MC
-// ─────────────────────────────────────────────
-function gradeMC() {
-  const results = {};
-  let correct = 0;
-  for (const [qid, ans] of Object.entries(ANSWER_KEY)) {
-    const selected = document.querySelector(`input[name="${qid}"]:checked`)?.value || null;
-    const isCorrect = selected === ans;
-    if (isCorrect) correct++;
-    results[qid] = { selected, correct: ans, isCorrect };
-
-    // Visual feedback on cards
-    const qnum = qid.replace('q','');
-    const card = document.getElementById(`qcard-${qnum}`);
-    if (card) {
-      card.classList.remove('answered');
-      card.classList.add(isCorrect ? 'correct' : 'incorrect');
-    }
-    // Option highlighting
-    document.querySelectorAll(`input[name="${qid}"]`).forEach(r => {
-      const label = r.parentElement;
-      label.classList.remove('selected');
-      if (r.value === ans) label.classList.add('show-correct');
-      else if (r.value === selected && !isCorrect) label.classList.add('show-wrong');
-    });
-  }
-  return { results, correct, total: Object.keys(ANSWER_KEY).length };
-}
-
-// ─────────────────────────────────────────────
-// SUBMIT
-// ─────────────────────────────────────────────
-async function submitExam() {
-  const essay = document.getElementById('essayInput').value.trim();
-  if (essay.length < 50) {
-    showError('Please write your essay before submitting (minimum 50 characters).');
+  if (unanswered.length > 0) {
+    alert(`Please answer all questions before submitting. Missing: ${unanswered.join(', ')}`);
     return;
   }
 
-  document.getElementById('submitBtn').disabled = true;
-  document.getElementById('gradingOverlay').classList.add('active');
-  clearInterval(timerInterval);
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  const pass = score >= 9;
+  const elsMissed = questions.slice(0,8).filter(q => { const s = document.querySelector(`input[name="${q}"]:checked`); return s && s.value !== ANSWER_KEY[q].correct; });
+  const mathMissed = questions.slice(8).filter(q => { const s = document.querySelector(`input[name="${q}"]:checked`); return s && s.value !== ANSWER_KEY[q].correct; });
 
-  const { results, correct, total } = gradeMC();
+  const banner = document.getElementById('scoreBanner');
+  banner.className = `score-banner ${pass ? 'pass' : 'fail'}`;
+  banner.innerHTML = `<h3>${score} / ${total} — ${pct}%</h3><p>${pass ? '✓ Passing threshold met (≥75%)' : '✗ Below passing threshold — review flagged items before next session'}</p>`;
 
-  // Build MC summary for AI
-  let mcSummary = '';
-  for (const [qid, r] of Object.entries(results)) {
-    const qnum = parseInt(qid.replace('q',''));
-    mcSummary += `Q${qnum}: Selected ${r.selected || 'NO ANSWER'} | Correct: ${r.correct} | ${r.isCorrect ? 'CORRECT' : 'INCORRECT'}\n`;
-  }
+  document.getElementById('feedbackBlocks').innerHTML = feedbackHTML;
 
-  const prompt = `You are Professor Amren, a rigorous FTCE GK test prep tutor. Grade this student's Day 2 session.
+  copyLines.push('─────────────────────────────────');
+  copyLines.push(`SCORE: ${score}/${total} (${pct}%) — ${pass ? 'PASS' : 'DNP'}`);
+  copyLines.push(`ELS Missed: ${elsMissed.length === 0 ? 'None' : elsMissed.map(q=>q.toUpperCase()).join(', ')}`);
+  copyLines.push(`Math Missed: ${mathMissed.length === 0 ? 'None' : mathMissed.map(q=>q.toUpperCase()).join(', ')}`);
+  document.getElementById('copyBlock').textContent = copyLines.join('\n');
 
-CONTEXT: Student is on Week 1 (Number Sense, PEMDAS, Basic Algebra, English Conventions). Their diagnostic showed: Math 60% (missed PEMDAS, Pythagorean Theorem), Reading 100%, ELS 80% (missed pronoun case), Essay 6/12 (DNP). Weak areas per diagnostic: vague thesis/hedging, informal conventions.
-
-MULTIPLE CHOICE RESULTS (14 questions):
-${mcSummary}
-MC Score: ${correct}/${total}
-
-ESSAY WRITTEN (prompt: hands-on vs. structured classroom learning):
-"""
-${essay}
-"""
-
-TASK:
-1. Score the essay on the 1-6 Florida holistic rubric for EACH dimension: Focus, Organization, Support, Conventions. Provide a total out of 12 (two raters x 6 pts each scenario = 12 max; minimum 8 to pass).
-2. Write a grade report in Professor Amren's voice: direct, academic, no sugarcoating, but constructive. Include:
-   - Overall MC score and pass/fail status
-   - Essay scores per dimension with specific quotes/examples from the student's essay
-   - 3 specific things done well
-   - 3 specific things to fix before the next session
-   - One "priority drill" — the single most urgent skill to practice today
-
-Format using these exact section markers so I can parse them:
-[MC_SCORE]: X/14
-[ESSAY_FOCUS]: X/2
-[ESSAY_ORGANIZATION]: X/2
-[ESSAY_SUPPORT]: X/2
-[ESSAY_CONVENTIONS]: X/2
-[ESSAY_TOTAL]: X/12
-[ESSAY_PASS]: PASS or DNP
-[REPORT]:
-(your full narrative report here)`;
-
-  try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-
-    const data = await response.json();
-    const text = data.content?.map(b => b.text || '').join('') || '';
-
-    document.getElementById('gradingOverlay').classList.remove('active');
-    displayResults(text, correct, total, results);
-
-  } catch (err) {
-    document.getElementById('gradingOverlay').classList.remove('active');
-    displayResultsFallback(correct, total, results, essay);
-  }
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// ─────────────────────────────────────────────
-// DISPLAY RESULTS
-// ─────────────────────────────────────────────
-function parseField(text, key) {
-  const match = text.match(new RegExp(`\\[${key}\\]:\\s*(.+)`));
-  return match ? match[1].trim() : null;
-}
-
-function displayResults(text, mcCorrect, mcTotal, results) {
-  const panel = document.getElementById('resultsPanel');
-  panel.classList.add('show');
-
-  const mcScore = parseField(text, 'MC_SCORE') || `${mcCorrect}/${mcTotal}`;
-  const essayFocus = parseField(text, 'ESSAY_FOCUS') || '?';
-  const essayOrg = parseField(text, 'ESSAY_ORGANIZATION') || '?';
-  const essaySupport = parseField(text, 'ESSAY_SUPPORT') || '?';
-  const essayConv = parseField(text, 'ESSAY_CONVENTIONS') || '?';
-  const essayTotal = parseField(text, 'ESSAY_TOTAL') || '?';
-  const essayPass = parseField(text, 'ESSAY_PASS') || '?';
-  const reportIdx = text.indexOf('[REPORT]:');
-  const report = reportIdx > -1 ? text.slice(reportIdx + 9).trim() : text;
-
-  const mcPct = Math.round((mcCorrect / mcTotal) * 100);
-  const mcPass = mcPct >= 70;
-  const epPass = essayPass === 'PASS';
-
-  document.getElementById('scoreGrid').innerHTML = `
-    <div class="score-cell">
-      <div class="score-label">MC Score</div>
-      <div class="score-value ${mcPass ? 'pass' : 'fail'}">${mcCorrect}/${mcTotal}</div>
-      <div class="score-fraction">${mcPct}% · ${mcPass ? '✓ PASS' : '✗ DNP'}</div>
-    </div>
-    <div class="score-cell">
-      <div class="score-label">Essay Total</div>
-      <div class="score-value ${epPass ? 'pass' : 'fail'}">${essayTotal}/12</div>
-      <div class="score-fraction">Need ≥8 · ${epPass ? '✓ PASS' : '✗ DNP'}</div>
-    </div>
-    <div class="score-cell">
-      <div class="score-label">Focus</div>
-      <div class="score-value">${essayFocus}/2</div>
-    </div>
-    <div class="score-cell">
-      <div class="score-label">Organization</div>
-      <div class="score-value">${essayOrg}/2</div>
-    </div>
-    <div class="score-cell">
-      <div class="score-label">Support</div>
-      <div class="score-value">${essaySupport}/2</div>
-    </div>
-    <div class="score-cell">
-      <div class="score-label">Conventions</div>
-      <div class="score-value">${essayConv}/2</div>
-    </div>
-  `;
-
-  // MC per-question feedback
-  let feedbackHtml = '';
-  for (const [qid, r] of Object.entries(results)) {
-    const qnum = parseInt(qid.replace('q',''));
-    const cls = r.isCorrect ? 'correct' : 'incorrect';
-    const icon = r.isCorrect ? '✓' : '✗';
-    feedbackHtml += `<div class="feedback-block ${cls}">
-      <div class="feedback-q-label ${cls}">${icon} Q${qnum} — ${r.isCorrect ? 'Correct' : `Incorrect (you chose ${r.selected || 'no answer'}, correct: ${r.correct})`}</div>
-      <div style="font-size:0.9rem;line-height:1.65">${EXPLANATIONS[qid] || ''}</div>
-    </div>`;
-  }
-
-  document.getElementById('resultsNarrative').innerHTML =
-    `<div style="font-size:1rem;line-height:1.8;margin-bottom:28px;white-space:pre-line">${report}</div>
-     <hr class="rule">
-     <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--blue-dark);margin-bottom:16px;letter-spacing:0.02em">PER-QUESTION ANALYSIS</div>
-     ${feedbackHtml}`;
-
-  document.getElementById('copyZone').classList.add('show');
-  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-  // Store for copy
-  window._gradeReport = `PROFESSOR AMREN — FTCE GK DAY 2 GRADE REPORT
-Date: ${new Date().toLocaleDateString()}
-══════════════════════════════════════════
-
-MC: ${mcCorrect}/${mcTotal} (${mcPct}%) — ${mcPass ? 'PASS' : 'DNP'}
-Essay: ${essayTotal}/12 — ${essayPass}
-  Focus: ${essayFocus}/2 | Organization: ${essayOrg}/2 | Support: ${essaySupport}/2 | Conventions: ${essayConv}/2
-
-──────────────────────────────────────────
-${report}
-
-──────────────────────────────────────────
-ESSAY SUBMITTED:
-${document.getElementById('essayInput').value}
-══════════════════════════════════════════`;
-}
-
-function displayResultsFallback(correct, total, results, essay) {
-  const panel = document.getElementById('resultsPanel');
-  panel.classList.add('show');
-  const pct = Math.round((correct/total)*100);
-  document.getElementById('scoreGrid').innerHTML = `
-    <div class="score-cell">
-      <div class="score-label">MC Score</div>
-      <div class="score-value ${pct>=70?'pass':'fail'}">${correct}/${total}</div>
-      <div class="score-fraction">${pct}% · ${pct>=70?'✓ PASS':'✗ DNP'}</div>
-    </div>
-    <div class="score-cell">
-      <div class="score-label">Essay</div>
-      <div class="score-value">—</div>
-      <div class="score-fraction">Copy & paste to grade</div>
-    </div>`;
-
-  let feedbackHtml = '';
-  for (const [qid, r] of Object.entries(results)) {
-    const qnum = parseInt(qid.replace('q',''));
-    const cls = r.isCorrect ? 'correct' : 'incorrect';
-    const icon = r.isCorrect ? '✓' : '✗';
-    feedbackHtml += `<div class="feedback-block ${cls}">
-      <div class="feedback-q-label ${cls}">${icon} Q${qnum} — ${r.isCorrect ? 'Correct' : `Incorrect (you chose ${r.selected || 'no answer'}, correct: ${r.correct})`}</div>
-      <div style="font-size:0.9rem;line-height:1.65">${EXPLANATIONS[qid] || ''}</div>
-    </div>`;
-  }
-
-  document.getElementById('resultsNarrative').innerHTML = `
-    <p><strong>MC auto-graded above.</strong> To get your essay graded, copy the report below and paste it to Professor Amren in the chat.</p>
-    <hr class="rule">${feedbackHtml}`;
-
-  document.getElementById('copyZone').classList.add('show');
-  window._gradeReport = `FTCE GK DAY 2 — COPY FOR GRADING\nMC: ${correct}/${total} (${pct}%)\n\nESSAY:\n${essay}`;
-  panel.scrollIntoView({ behavior: 'smooth' });
-}
-
-function showError(msg) {
-  const el = document.getElementById('errorMsg');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 4000);
-}
-
-function copyReport() {
-  const text = window._gradeReport || 'No report available.';
+function copyResults() {
+  const text = document.getElementById('copyBlock').textContent;
   navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById('copyBtn');
+    const btn = document.querySelector('.copy-btn');
     btn.textContent = '✓ Copied!';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = '📋 Copy Grade Report'; btn.classList.remove('copied'); }, 2500);
-  }).catch(() => {
-    prompt('Copy this text:', text);
+    setTimeout(() => btn.textContent = 'Copy Results for Professor Amren', 2000);
   });
 }
 </script>
